@@ -14,6 +14,8 @@
 - 想換人或改音量，單機對戰按「選單」。連線時用喇叭調音量，查看說明時對戰會繼續。
 - 選角時點「角色介紹」，先看三步招牌連招。試試拳擊袋鼠的三下輕擊，再換海豹拍手試同一套按法。前者從刺拳起手，後者先用雙掌拍擊。第 200 號角色翔要粗來了在通過故事第 50 章後解鎖。
 
+小招和必殺會亮出招式字幕。連續命中時，連擊數和命中特效最多放大四段。段數依實際命中計算。
+
 ## 武器練習和打擊手感
 
 [開啟特效面板](https://br-fragrant-mud-brzqij9s-play.compute.c-6.ap-southeast-1.aws.neon.tech/?mode=lite&practice=1&vfx=1) · [試打居合太刀](https://br-fragrant-mud-brzqij9s-play.compute.c-6.ap-southeast-1.aws.neon.tech/?mode=lite&practice=1&lab=1&weapon=katana)
