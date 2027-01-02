@@ -1,0 +1,58 @@
+"""Upgrade an unmodified v25.8.2 game with the bundled, prebuilt v25.9 game.
+
+    python3 patch_meme_duel_aaa.py path/to/old/offline.html path/to/old/offline.html
+
+Keep this script next to the new release's offline.html. The model and shader
+changes were integrated before bundling. Never rewrite minified JS by symbol.
+"""
+from argparse import ArgumentParser
+from hashlib import sha256
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from shutil import copyfileobj
+from os import replace
+
+BASE = "432608925d133df6a040511279c9a48184ae48aa54170762116f8c10242dd7fc"
+RELEASE = "7cdffc017a6c5e5ae929d7315e5273d2d082344daba925fe1032816b202bfe31"
+
+
+def digest(path):
+    with path.open("rb") as source:
+        result = sha256()
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            result.update(chunk)
+        return result.hexdigest()
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    old, dest = args.source, args.output
+    new = Path(__file__).with_name("offline.html")
+    if not new.is_file() or digest(new) != RELEASE:
+        parser.error("Run the updater from the extracted v25.9 release.")
+    if not old.is_file() or digest(old) not in (BASE, RELEASE):
+        parser.error("Unknown or edited input. Nothing changed.")
+    if dest.is_symlink() or (dest.exists() and not dest.samefile(old)):
+        parser.error("Refusing to replace an unrelated file.")
+    if dest.exists() and digest(dest) == RELEASE:
+        print("Already updated to v25.9")
+        return
+    with NamedTemporaryFile(dir=dest.parent, delete=False) as handle:
+        tmp = Path(handle.name)
+    try:
+        with new.open("rb") as source, tmp.open("wb") as target:
+            copyfileobj(source, target)
+        if digest(tmp) != RELEASE:
+            parser.error("Copy failed verification.")
+        replace(tmp, dest)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+    print("Updated to v25.9")
+
+
+if __name__ == "__main__":
+    main()
