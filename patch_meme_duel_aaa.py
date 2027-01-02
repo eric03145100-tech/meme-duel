@@ -1,4 +1,4 @@
-"""Upgrade an unmodified v25.8.2 or v25.9 game with the bundled, prebuilt v25.9.1 game.
+"""Upgrade an unmodified v25.8.2, v25.9 or v25.9.1 game with the bundled, prebuilt v25.9.2 game.
 
     python3 patch_meme_duel_aaa.py path/to/old/offline.html path/to/old/offline.html
 
@@ -14,7 +14,8 @@ from os import replace
 
 BASE = "432608925d133df6a040511279c9a48184ae48aa54170762116f8c10242dd7fc"
 V259 = "7cdffc017a6c5e5ae929d7315e5273d2d082344daba925fe1032816b202bfe31"
-RELEASE = "06ddfedfef08d5ca62fabc0f67ec529fb46385bd92aa3154a05a0efdb542bbd8"
+V2591 = "06ddfedfef08d5ca62fabc0f67ec529fb46385bd92aa3154a05a0efdb542bbd8"
+RELEASE = "1cd260c687f7a748fb905c853fb07ee8f2bbb6d308064b7cf89bc7160ac22f5e"
 
 
 def digest(path):
@@ -33,13 +34,13 @@ def main():
     old, dest = args.source, args.output
     new = Path(__file__).with_name("offline.html")
     if not new.is_file() or digest(new) != RELEASE:
-        parser.error("Run the updater from the extracted v25.9.1 release.")
-    if not old.is_file() or digest(old) not in (BASE, V259, RELEASE):
+        parser.error("Run the updater from the extracted v25.9.2 release.")
+    if not old.is_file() or digest(old) not in (BASE, V259, V2591, RELEASE):
         parser.error("Unknown or edited input. Nothing changed.")
     if dest.is_symlink() or (dest.exists() and not dest.samefile(old)):
         parser.error("Refusing to replace an unrelated file.")
     if dest.exists() and digest(dest) == RELEASE:
-        print("Already updated to v25.9.1")
+        print("Already updated to v25.9.2")
         return
     with NamedTemporaryFile(dir=dest.parent, delete=False) as handle:
         tmp = Path(handle.name)
@@ -52,7 +53,7 @@ def main():
     finally:
         if tmp.exists():
             tmp.unlink()
-    print("Updated to v25.9.1")
+    print("Updated to v25.9.2")
 
 
 if __name__ == "__main__":
