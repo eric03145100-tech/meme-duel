@@ -20,23 +20,40 @@
 
 小招和必殺會亮出招式字幕。連續命中時，連擊數和命中特效最多放大四段。段數依實際命中計算。
 
+## 練習與回放
+
+在首頁點「練習模式」，選好雙方角色，按「開始練習」。進場後預設「站著不動」。練到一半直接點場內的按鈕就能換陪練方式，雙方位置、血量和累計傷害都會保留。鍵盤按 `[` 或 `]`、手把按 View 也能切換。
+
+- **站著不動**　對手不擋也不還手，適合試招、量傷害。
+- **看招防禦**　你出招時對手才舉盾，停手就放下。對手只做一般格擋，可以破防。試試同一招在兩種模式下各打一次，看傷害差多少。
+- **主動對戰**　電腦會走位、攻擊和防禦，適合練實戰。
+
+停手後仍能看累計傷害。按「重練」可歸零並重來，擊倒後也會自動開始下一輪。練習、教學和觀戰都不計入戰績。
+
+在首頁點人像「暱稱與戰績」，再點「對戰紀錄」，可看這台裝置最近完成的 20 場電腦對戰、玩家連線對戰和故事副本。點「詳情」看雙方造成與承受的傷害、最高連擊、格擋和閃避。團戰另列每人的擊殺、死亡、助攻和 MVP。
+
+點「回放」可暫停、拖曳進度，或用半速、原速和兩倍速觀看。遊戲用記下的動作重播戰況。支援錄影的瀏覽器可按「存影片」，等整場播完再按「下載影片」。下載的是無聲戰場畫面，不含血條和操作按鈕。影片上限 24 MiB。
+
+逐場紀錄從 v25.9.3 開始，只存在目前瀏覽器，不隨進度存檔轉移。回放資料合計上限 16 MiB，超過時會先移除較舊的回放，保留戰績。若瀏覽器限制儲存空間，部分場次可能只有數據。清除網站資料前，請先下載想留的影片。
+
 ## 武器練習和打擊手感
 
 [開啟特效面板](https://br-fragrant-mud-brzqij9s-play.compute.c-6.ap-southeast-1.aws.neon.tech/?mode=lite&practice=1&vfx=1) · [試打居合太刀](https://br-fragrant-mud-brzqij9s-play.compute.c-6.ap-southeast-1.aws.neon.tech/?mode=lite&practice=1&lab=1&weapon=katana)
 
-在連招練習按「設定」，展開「進階特效」。選「依招式調整」用輕擊、重擊、盾反或必殺的參數，選「依武器調整」則以武器的六項數值優先。兩種都會用武器的軌跡和顏色。滑桿和數字欄會即時更新預覽，按「存到本機」可保留在這台裝置。調整前若曾手動關閉停頓，可在喇叭選單切回自動。
+在練習場按「手感」，展開「進階特效」。選「依招式調整」用輕擊、重擊、盾反或必殺的參數，選「依武器調整」則以武器的六項數值優先。兩種都會用武器的軌跡和顏色。滑桿和數字欄會即時更新預覽，按「儲存手感」可保留在這台裝置。調整前若曾手動關閉停頓，可在喇叭選單切回自動。
 
 勾選「換武器練習」可用 16 種武器和三種陪練。鍵盤 1 至 8 切換八種主要武器並重練。J 輕擊、U 重擊、K 防禦、I 小招、L 或 R 必殺、F 鎖定。一般模式按 E 突擊，武器練習按 E 遠攻，追擊機會出現時按 E 瞬步追擊。Shift 維持方向翻滾。觸控和手把使用同一組動作。
 
 - 昇龍破空斬按 J J U，追星貫穿砲按 J U E，疾風瞬步追斬按 U、翻滾、J。
-- 選擇「對手攻擊」，在命中前翻滾或盾反，接 U 反擊。滿氣時按 U I L 發動百獸絕殺亂舞。
+- 換武器練習時，選「主動對戰」讓對手定時出重擊。在命中前翻滾或盾反，接 U 反擊。滿氣時按 U I L 發動百獸絕殺亂舞。
 - 武器練習有獨立傷害、護盾、收招和追擊設定，限本機練習。對戰和故事沿用角色各自的能力。特效不改變連線判定。
-- 角色介紹與地圖選單使用 Blender Cycles 離線渲染的 415 位原裝角色與 45 張地圖。統神、兩款超哥和 Toyz 預設顯示高解析度全身渲染，可切換臉部特寫和旋轉模型。對戰使用瀏覽器即時渲染。
+- 角色介紹與地圖選單使用 Blender Cycles 離線渲染的 117 位原裝角色與 45 張地圖。統神、兩款超哥和 Toyz 預設顯示高解析度全身渲染，可切換臉部特寫和旋轉模型。對戰使用瀏覽器即時渲染。
 
 命中時，特效會依對手在畫面上的大小和螢幕短邊收斂在接觸點。調高參數後仍會限制光效範圍和火花數量，讓團戰時的動作和提示保持清楚。這些顯示設定不會改變傷害、攻速或翻滾距離。
 
 ## 角色與打擊效果
 
+- 舊版缺少叫聲的 58 個編號合併為 15 種動物，這批新增的叫聲都取自真實錄音。雪貂採用近親歐洲鼬的錄音。
 - 1 至 4 號的叫聲來自梗圖倉庫的「我的刀盾」系列，5 號歪比巴卜換上玩家提供的錄音，6 號沿用遊戲首版音檔。選角試聽與大絕共用同一段錄音。台語版可從喇叭按鈕切換。
 - 選角頁上方顯示翔要粗來了和星想事橙的頭像、條件與進度。搜尋 #200 或 #401 也能看到尚未取得的角色。
 - 四款西格瑪保留各自的武器和特徵，改用抱胸頭像與寬肩體型。斧頭保留握柄長度，縮小斧面，橫掃和下劈時會隨動作轉動刃口。
@@ -71,10 +88,12 @@
 - 魔王和無限學習如果在 7 秒內看見你兩次盾反，接下來 6 秒會換起手招，並更常防備你的反擊。
 - 提早按住防禦可以減傷。近身看到「擋」再按，命中時防禦鍵仍是金色就能完美格擋。一般時機是 0.28 秒，連擋會縮短，放下盾再試。武器練習用 0.11 秒。
 - 完美格擋基礎回氣 20 點。成功後可以接一次重擊，直接接必殺時對方有機會防守。被盾反時可以先點一下預約普通格擋，持續按住才能擋後續連招。反擊第一下照算，打中後最多再僵直 0.12 秒。只有這段時間內額外打中的傷害降至 35%（向上取整）。硬直結束前 0.12 秒能預先按翻滾。
-- 對戰中連續 5 秒沒受傷，生命旁會顯示綠色「＋」。從第 6 秒起每秒回最大生命的 1%，未滿 1 點的部分會累積。再受傷就重新計時，穿盾傷害也算。陣亡、回合結束和練習時不會自動回血。
+- 對戰中連續 5 秒沒受傷，生命旁會顯示綠色「＋」。從第 6 秒起每秒回最大生命的 1%，未滿 1 點的部分會累積。再受傷就重新計時，穿盾傷害也算。陣亡、回合結束或練習「站著不動」「看招防禦」時不會自動回血。
 
 
-共有 415 位角色，剛開始可選 409 位。選角時打開頁碼選單，點「吉伊卡哇小隊」可直接找到第 406 至 415 號，或搜尋角色名字。故事副本每 10 關送一位，讀取存檔後會依通關進度自動開放。舊版已取得的翔也會保留。
+一般動物每種只留一位，迷因角色與奶家族保留各自的身分。選角清單共 117 位，剛開始可選 111 位。搜尋舊名字或編號會找到合併後的角色，原有的角色戰績會合併計算。
+
+選角時打開頁碼選單，點「吉伊卡哇小隊」可直接找到第 406 至 415 號，或搜尋角色名字。故事副本每 10 關送一位，讀取存檔後會依通關進度自動開放。舊版已取得的翔也會保留。
 
 | 通過關卡 | 角色 | 特色 |
 | --- | --- | --- |
@@ -90,7 +109,7 @@
 
 在「玩法說明」展開「流派打法」的任一流派，可以看所屬角色、站位與拆招。選角也能直接篩選 12 派，查看招牌的出招順序。
 
-71 位角色在遠處按小招（鍵盤 I、手把 Y）會投擲。其中 25 位還能在有效距離使用輕投或重投。投擲物沿出手方向飛行，會打中直線衝來的對手。可以側移、翻滾、格擋或盾反。投擲共用 1.6 秒間隔，小招另計冷卻。貼身時輕重擊仍是原招，普通投擲不消耗小招。一般超哥出拳，雞排版超哥可以遠距重投雞排。
+25 位角色在遠處按小招（鍵盤 I、手把 Y）會投擲。其中 12 位還能在有效距離使用輕投或重投。投擲物沿出手方向飛行，會打中直線衝來的對手。可以側移、翻滾、格擋或盾反。投擲共用 1.6 秒間隔，小招另計冷卻。貼身時輕重擊仍是原招，普通投擲不消耗小招。一般超哥出拳，雞排版超哥可以遠距重投雞排。
 
 單挑被貼身時可以繼續近戰，也可以等對方揮空，按住後退再翻滾。靠牆時改往側邊翻。看到按鍵變成投擲物，再朝追上來的對手出手。雞排落地後不會再次造成傷害，也不用撿。投擲要收招完才能翻滾。出手後 5.4 秒內，如果距上次後翻或側翻不到 3.1 秒就再後翻或側翻，下次翻滾多等 2.1 秒。前翻與單次脫身的距離、無敵時間不變。
 
@@ -100,7 +119,7 @@
 
 角色血量提高到原本的三倍。防禦按太久會更容易被破防。奶娃、奶龍、奶蛋和奶鼠共 20 種型態，各有不同的戰鬥效果。
 
-到「玩家暱稱」打開「角色戰績與勳章」，可看最常用的三位角色，依場次、勝率或傷害比排序。每打完一場得 1 點專精度，贏了再加 1 點，可累積五階勳章。
+到「暱稱與戰績」打開「角色戰績與勳章」，可看最常用的三位角色，依場次、勝率或傷害比排序。每打完一場得 1 點專精度，贏了再加 1 點，可累積五階勳章。
 
 ## 電腦怎麼打
 
@@ -143,7 +162,7 @@ GitHub Pages 首頁、原本的 /play/ 和舊遊戲站都會自動前往上方�
 巴巴博一 https://memes.tw/sound/996
 5 號歪比巴卜使用玩家上傳的 crazydavelong2_Li2f1r7.mp3，修剪空白並調整音量。
 6 號的華語叫聲沿用遊戲首版以 Sound 製作的虛構台灣男聲。
-尖叫山羊沿用遊戲原始叫聲。一般動物使用以 Sound 製作的動物音效或本作原有的擬聲。
+尖叫山羊沿用遊戲原始叫聲。一般動物使用下列實錄和舊版以 Sound 製作的動物音效。
 其他有台詞的角色沿用原配音，華語使用 Kokoro-82M-v1.1-zh（hexgrad，Apache-2.0）與 sherpa-onnx 本地合成。
 https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
 
@@ -170,3 +189,61 @@ https://suisiann.iis.sinica.edu.tw/
 僅使用短聲音片段，經剪輯及音量調整，相關權利歸原權利人。
 
 首頁與章節音樂《守夜》是為本遊戲以 Sound 生成的原創器樂曲。
+
+一般動物實錄
+這些聲音均以原速播放。下列授權分別適用於所列的錄音與剪輯。未列入本節的舊音效沿用上方說明。
+
+whistle.mp3　水豚 Capybara (Hydrochoerus hydrochaeris)
+© Stan Rullman / iNaturalist #90187694 / CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://www.inaturalist.org/observations/90187694
+https://static.inaturalist.org/sounds/288393.mp3?1628283217
+0.83–2.03 秒。濾波、淡入淡出、調整音量，轉為單聲道 MP3。
+
+動物實錄剪輯。以下各段均調整音量、濾除背景雜音、淡入淡出，轉為單聲道 24 kHz、56 kbps MP3。保留原錄音音速與音高。
+CC0 1.0 Universal　https://creativecommons.org/publicdomain/zero/1.0/
+
+penguin.mp3　巴布亞企鵝 Gentoo penguin (Pygoscelis papua)
+steve b (stevestevens) / iNaturalist #420536335 / CC0 1.0 / 0.67–2.08 秒
+https://www.inaturalist.org/observations/420536335
+https://static.inaturalist.org/sounds/2263298.wav?1797461735
+
+honk.mp3　大紅鸛 Greater flamingo (Phoenicopterus roseus)
+TheKingOfGeeks360 / “Water Birds - Greater Flamingo, Medium Perspective” / Freesound / CC0 1.0 / 9.04–10.79 秒
+https://freesound.org/people/TheKingOfGeeks360/sounds/852645/
+https://cdn.freesound.org/previews/852/852645_15895934-hq.mp3
+
+peacock.mp3　藍孔雀 Indian peafowl (Pavo cristatus)
+Gypsypkd / “Indian Peafowl.ogg” / Wikimedia Commons / Public domain 公眾領域 / 2.04–3.17 秒
+https://commons.wikimedia.org/wiki/File:Indian_Peafowl.ogg
+https://upload.wikimedia.org/wikipedia/commons/3/3e/Indian_Peafowl.ogg
+
+frog.mp3　美洲牛蛙 American bullfrog (Lithobates catesbeianus)
+Aleksey (aleosha) / iNaturalist #404005889 / CC0 1.0 / 1.26–2.11 秒
+https://www.inaturalist.org/observations/404005889
+https://static.inaturalist.org/sounds/2175670.m4a?1790544514
+
+tortoise.mp3　蘇卡達象龜 African spurred tortoise (Centrochelys sulcata)
+TheKingOfGeeks360 / “Reptiles - Sulcata Tortoise; Breeding Honk from Male” / Freesound / CC0 1.0 / 0–0.29 秒，同一聲隔 112.5 毫秒再播放一次，第二聲較輕。
+https://freesound.org/people/TheKingOfGeeks360/sounds/871251/
+https://cdn.freesound.org/previews/871/871251_15895934-hq.mp3
+
+sloth.mp3　霍氏二趾樹懶 Hoffmann’s two-toed sloth (Choloepus hoffmanni)　防衛時的嘶聲
+Günter Tembrock / Museum für Naturkunde Berlin, Tierstimmenarchiv / TSA:Choloepus_hoffmanni_V_1886_30_2 / 1993-04-26
+原始錄音與本段剪輯均採 CC BY-SA 3.0 DE（姓名標示、相同方式分享，德國版）。
+https://creativecommons.org/licenses/by-sa/3.0/de/
+https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:Choloepus_hoffmanni_V_1886_30_2&language=deutsch&from_search=true
+https://suche.tierstimmenarchiv.de/download_short.mp3?unique_identifier=TSA:Choloepus_hoffmanni_V_1886_30_2
+本段取自上列短版 2.415–2.995 秒。調整音量、濾波、淡入淡出，另存單聲道 24 kHz、56 kbps MP3，保留原音高與速度。
+
+These wildlife excerpts were trimmed, high-pass filtered, faded, level-matched and encoded to mono MP3 at the original speed.
+
+deer.mp3 | Red deer (Cervus elaphus), stag call | Patrascu Lucian-Marius (plucian), iNaturalist | CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ | https://www.inaturalist.org/observations/330551719 | https://static.inaturalist.org/sounds/1714554.wav?1765608467 | 53.85–54.83 s
+bray.mp3 | Donkeys, braying (Equus asinus) | Joseph SARDIN, BigSoundBank | CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ | https://bigsoundbank.com/donkeys-braying-s1548.html | https://bigsoundbank.com/UPLOAD/bwf-en/1548.wav | 5.58–7.18 s
+elk.mp3 | Moose (Alces alces), cow grunt | © Linda Lötjönen, iNaturalist | CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ | https://www.inaturalist.org/observations/228107348 | https://static.inaturalist.org/sounds/1125768.m4a?1720472400 | 9.12–10.03 s
+alpaca.mp3 | Alpaca noises (Vicugna pacos) | gtg777, Freesound | CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ | https://freesound.org/people/gtg777/sounds/623809/ | https://cdn.freesound.org/previews/623/623809_13545269-hq.mp3 | 1.15–2.63 s
+
+chatter.mp3 — Common raccoon (Procyon lotor), adult vocalization. Guerric Haché (quillipede), CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ . Source https://www.inaturalist.org/observations/253404845 • https://static.inaturalist.org/sounds/1258651.wav?1732805821 . Excerpt 0.25–1.09 s, high-pass filter, noise reduction, fades, normalized mono MP3.
+chirrup.mp3 — North American river otter (Lontra canadensis), squeaks and grunt. Anne Parker (annegp), CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ . Source https://www.inaturalist.org/observations/414276105 • https://static.inaturalist.org/sounds/2226788.mp3?1794452840 . Excerpt 1.645–2.95 s, high-pass filter, noise reduction, fades, normalized mono MP3.
+panda.mp3 — Red panda (Ailurus fulgens), trill. © Günter Tembrock, Tierstimmenarchiv, Museum für Naturkunde Berlin, 12 June 1959, TSA:Ailurus_fulgens_S_264_3_1. This adapted clip is distributed under the original CC BY-SA 3.0 license https://creativecommons.org/licenses/by-sa/3.0/ . Source and terms https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:Ailurus_fulgens_S_264_3_1&language=en&from_search=false • https://suche.tierstimmenarchiv.de/download_short.mp3?unique_identifier=TSA:Ailurus_fulgens_S_264_3_1 . Excerpt 0.68–1.48 s of preview, high-pass filtering, noise reduction, fades, normalized mono MP3.
+
+ferret.mp3 — European polecat (Mustela putorius, ancestor of the domestic ferret), juveniles vocalizing while feeding. “Jungtiere bei Fütterung”, © Hugo Meyer, Tierstimmenarchiv, Museum für Naturkunde Berlin, TSA:0607_Iltis_Jungtiere. CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . Source and terms https://suche.tierstimmenarchiv.de/search/showdetails.html?unique_identifier=TSA:0607_Iltis_Jungtiere&language=en&from_search=false • https://suche.tierstimmenarchiv.de/download.mp3?unique_identifier=TSA:0607_Iltis_Jungtiere . Excerpt 9.55–11.00 s, high-pass filter, noise reduction, fades, normalized mono MP3.
