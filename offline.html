@@ -4259,10 +4259,22 @@ dialog:not([data-screen=choose]) #panel .cta.primary{
 :root{--ink-title:"Kaiti TC","DFKai-SB","KaiTi","STKaiti","Noto Serif CJK TC","Songti TC",serif;--paper:#fff0cf}
 #game #home{
   --rail:calc(var(--safeTop) + clamp(10px,2.5vh,26px));
-  background:linear-gradient(90deg,#061c27c9,#08212985 25%,transparent 56%),
-    linear-gradient(#04162566,transparent 17%,transparent 80%,#101f26a6),var(--valley) 72% center/cover no-repeat,#163d46;
+  /* The 1672 x 941 painting has a fixed silhouette. Keep the ears below
+     the tools and leave the lower right corner free for the reward. */
+  --art-h:min(max(100 * var(--vh),56.28vw), (100 * var(--vh) - var(--rail) - var(--safeBottom) - 117px) * 2.35);
+  --art-w:calc(var(--art-h) * 1672 / 941);
+  --art-x:max(100vw - var(--art-w), (100vw - var(--art-w)) * .90);
+  --art-y:max((100 * var(--vh) - var(--art-h)) * .5, var(--rail) + 52px - var(--art-h) * .2);
+  --shade:linear-gradient(90deg,#102b34 0%,#061c27b0 14%,#08212985 25%,transparent 56%),
+    linear-gradient(#04162566,transparent 17%,transparent 80%,#101f26a6);
+  background:#102b34;
   padding:calc(var(--rail) + 54px) max(var(--padX),6vw) calc(var(--safeBottom) + 4vh);
   justify-content:center;align-items:flex-start;overflow:hidden
+}
+#home::before{
+ content:"";position:absolute;pointer-events:none;z-index:-2;
+ left:var(--art-x);top:var(--art-y);width:var(--art-w);height:var(--art-h);
+ background:var(--shade),var(--valley) center/100% 100% no-repeat
 }
 #home:after{content:"";pointer-events:none;position:absolute;inset:8px;border:1px solid #ffdda57a;box-shadow:0 0 0 6px #0c22274d;border-radius:3px;z-index:-1}
 #home .front-menu{width:min(38vw,490px,65vh);display:grid;justify-items:center;gap:clamp(12px,5vh,56px)}
@@ -4302,7 +4314,8 @@ dialog:not([data-screen=choose]) #panel .cta.primary{
 }
 #home .home-actions{gap:6px}
 #home .home-actions #home-sound{position:static;width:44px;height:44px;padding:0}
-#home #reward-enter{left:auto;right:var(--padX);top:auto;bottom:calc(17px + var(--safeBottom));max-width:42%}
+#game #home #xiang-guide:not([hidden]),#game #home #reward-enter{left:auto;right:var(--padX);top:auto;bottom:calc(17px + var(--safeBottom));max-width:42%}
+html.intl #game #home .brand{margin:0}
 html.intl #game #home .brand strong{font-size:min(5.9vw,9vh,74px);letter-spacing:-.06em;white-space:normal}
 html.intl #game #home .mode-list button b{font-size:clamp(15px,min(1.88vw,2.95vh),24px);letter-spacing:0}
 html.intl #home .brand small{font-family:serif;letter-spacing:.12em}
@@ -4318,19 +4331,50 @@ html.intl #home .brand small{font-family:serif;letter-spacing:.12em}
  #game #home .mode-list button small{display:none}
 }
 @media (orientation:portrait),(max-aspect-ratio:11/10){
- #game #home,#game #home:has(#reward-enter:not([hidden])){
-   padding:calc(var(--rail) + 62px) max(var(--padX),5vw) calc(var(--safeBottom) + 5vh);
-   align-items:center;background:linear-gradient(#00151995,#07212a55 24%,transparent 40%,#0b242827 56%,#041f2be6 100%),var(--valley) 93% 16%/auto 91% no-repeat,#122d33
+ #game #home{
+   --top:calc(var(--rail) + 56px);
+   --foot:calc(var(--safeBottom) + 68px);
+   --title-size:clamp(36px,min(15vw,8.2vh),95px);
+   --sub-size:clamp(13px,2vh,21px);
+   --row:clamp(44px,6.9vh,72px);
+   --gap:clamp(6px,1vh,12px);
+   --buttons:calc(4 * var(--row) + 3 * var(--gap));
+   /* Fit the dog and cat together (x 64–92%, y 20–62%) between
+      the title and the first action. Never stretch the artwork. */
+   --sky:calc(var(--top) + 1.16 * var(--title-size) + 1.5 * var(--sub-size) + 1.1vh + 15px);
+   --rock:calc(100 * var(--vh) - var(--foot) - var(--buttons) - 12px);
+   --art-h:min(177vw,(var(--rock) - var(--sky)) * 2.35);
+   --art-x:max(100vw - var(--art-w),50vw - var(--art-w) * .782);
+   --art-y:calc((var(--sky) + var(--rock)) * .5 - var(--art-h) * .411);
+   --shade:linear-gradient(#102b34,#19373c90 9%,transparent 21% 61%,#102b34cf 87%,#102b34 99%);
  }
- #home .front-menu{width:min(92%,490px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px}
- #home .mode-list{width:100%;gap:clamp(6px,1.1vh,12px)}
- #game #home .mode-list button{min-height:clamp(44px,7.2vh,75px);padding:5px 6%}
- #game #home .brand strong{font-size:clamp(40px,min(15vw,8.5vh),95px)}
- html.intl #game #home .brand strong{font-size:min(12vw,7.8vh)}
- #home .brand small{font-size:clamp(14px,2vh,21px)}
+ #game #home,#game #home:has(#reward-enter:not([hidden])),#game #home:has(#xiang-guide:not([hidden])){
+   padding:var(--top) max(var(--padX),5vw) var(--foot);align-items:center
+ }
+ #home .front-menu{width:min(97%,490px);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px}
+ #home .mode-list{width:100%;gap:var(--gap)}
+ #game #home .mode-list button{height:var(--row);min-height:0;padding:4px 6%}
+ #game #home .brand strong{font-size:var(--title-size)}
+ html.intl #game #home .brand strong{font-size:min(11vw,7vh);line-height:1.1}
+ #home .brand small{font-size:var(--sub-size)}
  #game #home .mode-list button b{font-size:clamp(16px,min(5vw,2.8vh),24px)}
- #game #home #reward-enter{top:auto;right:50%;bottom:calc(var(--safeBottom) + 6px);transform:translateX(50%);width:max-content}
- #game #home:has(#reward-enter:not([hidden])){padding-bottom:calc(var(--safeBottom) + 46px)}
+ #game #home #xiang-guide:not([hidden]),#game #home #reward-enter{
+   right:50%;bottom:calc(var(--safeBottom) + 14px);transform:translateX(50%);width:max-content;
+   max-width:90%;height:42px;min-height:0;font-size:13px;padding:3px 10px 3px 4px
+ }
+ #game #home :is(#xiang-guide,#reward-enter) img{width:33px;height:33px}
+ #home #xiang-guide>span{display:flex;align-items:center;gap:8px}
+ #xiang-guide small{padding-inline-start:8px;border-inline-start:1px solid #f9d58c66}
+}
+@media (min-aspect-ratio:11/20) and (max-aspect-ratio:11/10), (max-height:540px) and (orientation:portrait){
+ #game #home{--buttons:calc(2 * var(--row) + var(--gap));--row:clamp(46px,8vh,84px)}
+ #home .front-menu{width:100%;max-width:740px}
+ #home .mode-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #game #home .mode-list button{gap:6px;justify-content:center;padding-inline:3%}
+ #home .mode-list button span{flex:none}
+ #game #home .mode-list button small{display:none}
+ #game #home .mode-list button b{font-size:clamp(14px,3.9vw,23px)}
+ #game #home .mode-list button svg{width:clamp(19px,6vw,40px)}
 }
 @media(max-width:720px){
  #home .home-actions{gap:3px}
